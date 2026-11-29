@@ -48,10 +48,10 @@ export const profile = {
 } as const;
 
 export const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Stack", href: "#stack" },
-  { label: "Log", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Stack", href: "/#stack" },
+  { label: "Log", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const projectFilters = [

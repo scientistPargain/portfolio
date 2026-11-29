@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { projects, type Project } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 import { Spotlight } from "./spotlight";
 import { Nav } from "./nav";
 import { Hero } from "./hero";
@@ -15,7 +15,6 @@ import { DiagnosticOverlay } from "./diagnostic";
 export function Portfolio() {
   const [filter, setFilter] = useState("all");
   const [activeTier, setActiveTier] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Project | null>(null);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [diagnostic, setDiagnostic] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -32,13 +31,13 @@ export function Portfolio() {
 
   const highlighted = useMemo(() => {
     if (!activeTier) return null;
-    const tier = {
+    const tier: Record<string, string[]> = {
       "app-cloud": ["zaikuu", "criclly", "transit"],
       data: ["drone", "ac-motor", "transit"],
       firmware: ["drone", "ac-motor", "rover", "hid", "criclly"],
       hardware: ["drone", "combat-bot", "ac-motor", "rover", "transit"],
-    }[activeTier];
-    return tier ? new Set(tier) : null;
+    };
+    return tier[activeTier] ? new Set(tier[activeTier]) : null;
   }, [activeTier]);
 
   useEffect(() => {
@@ -47,10 +46,7 @@ export function Portfolio() {
         e.preventDefault();
         setCmdOpen((v) => !v);
       }
-      if (e.key === "Escape") {
-        setCmdOpen(false);
-        setSelected(null);
-      }
+      if (e.key === "Escape") setCmdOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -67,8 +63,6 @@ export function Portfolio() {
             projects={filtered}
             filter={filter}
             onFilter={setFilter}
-            onSelect={setSelected}
-            selected={selected}
             highlighted={highlighted}
             diagnostic={diagnostic}
           />

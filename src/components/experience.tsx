@@ -1,14 +1,27 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { experience } from "@/data/portfolio";
 
 export function ExperienceSection() {
+  const reduce = useReducedMotion();
   return (
     <section id="experience" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="section-label mb-3">04 // Lab Logs</p>
-        <h2 className="mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">Engineering Experience</h2>
+        <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55 }}>
+          <p className="section-label mb-3">04 // Lab Logs</p>
+          <h2 className="mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">Engineering Experience</h2>
+        </motion.div>
         <div className="space-y-0">
           {experience.map((item, i) => (
-            <article key={item.title} className="grid gap-4 border-t border-[var(--border)] py-8 md:grid-cols-[220px_1fr] md:gap-8">
+            <motion.article
+              key={item.title}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="grid gap-4 border-t border-[var(--border)] py-8 md:grid-cols-[220px_1fr] md:gap-8"
+            >
               <div>
                 <div className="font-mono text-[11px] tracking-[0.16em] text-[var(--cyan)]">{item.period.toUpperCase()}</div>
                 <div className="mt-2 text-sm text-[var(--steel)]">{item.org}</div>
@@ -22,7 +35,7 @@ export function ExperienceSection() {
                   ))}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
           <div className="border-t border-[var(--border)]" />
         </div>

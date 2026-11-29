@@ -2,6 +2,7 @@
 
 import { useState, type SVGProps } from "react";
 import { Copy, FileText, Send } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 import { copyText } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
 
 export function ContactSection({ onToast }: { onToast: (msg: string) => void }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const reduce = useReducedMotion();
 
   const onCopy = async () => {
     await copyText(profile.email);
@@ -37,10 +39,12 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
     onToast("Opening mail client...");
   };
 
+  const fade = (delay: number) => reduce ? {} : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.55, delay } };
+
   return (
     <section id="contact" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1fr]">
-        <div>
+        <motion.div {...fade(0)}>
           <p className="section-label mb-3">05 // Uplink</p>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Let&apos;s build something precise.</h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -68,8 +72,8 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
               </a>
             </div>
           </div>
-        </div>
-        <form onSubmit={onSubmit} className="hairline rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
+        </motion.div>
+        <motion.form {...fade(0.1)} onSubmit={onSubmit} className="hairline rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
           <div className="grid gap-4">
             <label className="grid gap-2">
               <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--steel)]">NAME</span>
@@ -87,7 +91,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
               <Send size={15} /> Send Message
             </button>
           </div>
-        </form>
+        </motion.form>
       </div>
       <footer className="mx-auto mt-16 flex max-w-6xl flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-[11px] text-[var(--steel)] sm:flex-row sm:items-center sm:justify-between">
         <span>{profile.monogram} — {profile.name}</span>
