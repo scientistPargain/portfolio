@@ -23,7 +23,10 @@ export function Hero({ onOpenCmd }: { onOpenCmd: () => void }) {
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)] shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
             {profile.status}
           </motion.div>
-          <motion.p {...fade(0.05)} className="section-label mb-4">Full-Stack / Embedded / Data</motion.p>
+          <motion.div {...fade(0.04)} className="mb-6 flex items-center gap-4">
+            <img src={profile.avatar} alt={profile.name} className="h-16 w-16 rounded-2xl border border-[var(--border-strong)] object-cover sm:h-20 sm:w-20" loading="eager" />
+            <p className="section-label">Full-Stack / Embedded / Data</p>
+          </motion.div>
           <motion.h1 {...fade(0.1)} className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {profile.name}
             <span className="mt-3 block text-[var(--muted)]">{profile.headline}</span>

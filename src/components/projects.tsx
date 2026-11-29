@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { projectFilters, type Project } from "@/data/portfolio";
-import { ProjectDiagram } from "./project-diagram";
 import { cn } from "@/lib/utils";
 
 function DiagnosticTag({ label }: { label: string }) {
@@ -58,16 +57,24 @@ function Card({
           </div>
           <ArrowUpRight size={18} className="mt-1 shrink-0 text-[var(--steel)] transition group-hover:text-[var(--cyan)]" />
         </div>
-        <div className="mb-4 rounded-xl border border-[rgba(56,189,248,0.08)] bg-[rgba(5,7,10,0.45)] p-2">
-          <ProjectDiagram type={project.diagram} />
+        <div className="mb-4 overflow-hidden rounded-xl border border-[rgba(56,189,248,0.08)] bg-[rgba(5,7,10,0.45)]">
+          <img src={project.image} alt={project.title} loading="lazy" className="h-40 w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100 sm:h-44" />
         </div>
         <p className="mb-4 text-sm leading-relaxed text-[var(--muted)]">{project.short}</p>
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap items-center gap-2">
           {project.tags.map((t) => (
             <span key={t} className="rounded-md border border-[var(--border)] bg-[rgba(56,189,248,0.03)] px-2 py-1 font-mono text-[10px] text-[var(--muted)]">
               {t}
             </span>
           ))}
+          <div className="ml-auto flex gap-2">
+            {project.github && (
+              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.github, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2 py-1 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">GitHub</button>
+            )}
+            {project.live && (
+              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.live, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2 py-1 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">Live</button>
+            )}
+          </div>
         </div>
         {diagnostic && (
           <div className="absolute top-3 right-3 flex gap-1">

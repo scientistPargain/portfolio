@@ -9,7 +9,10 @@ export interface Project {
   tags: string[];
   featured: boolean;
   size: "large" | "small";
-  diagram: "drone" | "combat" | "motor" | "stream" | "zaikuu" | "rover" | "hid" | "transit";
+  diagram: "drone" | "combat" | "motor" | "stream" | "zaikuu" | "rover" | "hid" | "transit" | "mobile" | "ui" | "scraper" | "joystick";
+  image: string;
+  github?: string;
+  live?: string;
   overview: string;
   architecture: string[];
   stack: string[];
@@ -39,12 +42,13 @@ export const profile = {
   headline: "Engineering across bare-metal silicon and cloud-scale software.",
   subtext:
     "I build full-stack systems, custom flight controllers and robots, and data-driven tools—shipping work that spans firmware, hardware, and production web platforms.",
-  location: "Pantnagar, IN",
-  status: "ONLINE • PANTNAGAR, IN",
-  email: "deepanshu.pargain@example.com",
-  github: "https://github.com/deepanshupargain",
+  location: "Haldwani, Uttarakhand, India",
+  status: "ONLINE • HALDWANI, IN",
+  email: "scientist.deepanshu@gmail.com",
+  github: "https://github.com/scientistPargain",
   linkedin: "https://linkedin.com/in/deepanshupargain",
-  resume: "/resume.pdf",
+  resume: "https://scientistpargain.github.io/my-resume/",
+  avatar: "https://picsum.photos/seed/deepanshu-profile/800/800",
 } as const;
 
 export const navLinks = [
@@ -72,6 +76,8 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     diagram: "drone",
+    image: "https://picsum.photos/seed/drone-fpv/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "A custom FPV/autonomous drone platform built around compiled-from-source flight control firmware, tuned control loops, and hardware-software flight diagnostics.",
     architecture: [
@@ -101,6 +107,8 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     diagram: "combat",
+    image: "https://picsum.photos/seed/combat-bot/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "A combat robot engineered for high-torque drive, reliable weapon actuation, and electronics packaging that survives impacts.",
     architecture: [
@@ -120,6 +128,96 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "zaikuu-app",
+    title: "ZaiKuu — Campus Commerce App",
+    short: "React Native campus commerce app with real-time orders, tracking, and vendor workflows.",
+    category: "software",
+    categoryLabel: "Software & Cloud",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase"],
+    featured: true,
+    size: "large",
+    diagram: "mobile",
+    image: "https://picsum.photos/seed/zaikuu-mobile/1200/800",
+    github: "https://github.com/scientistPargain",
+    overview:
+      "A campus commerce mobile application connecting college students with local vendors for ordering, real-time order tracking, and promotions.",
+    architecture: [
+      "React Native/Expo app delivers student and vendor flows",
+      "Supabase handles auth, typed data models, and backend workflows",
+      "Real-time updates power order tracking and promotions",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+    challenges: [
+      "Structured typed data models and backend workflows for reliable campus commerce.",
+      "Kept ordering and tracking experiences responsive in real time.",
+    ],
+    specs: [
+      { label: "Platform", value: "Mobile (Expo)" },
+      { label: "Backend", value: "Supabase" },
+      { label: "Year", value: "2026" },
+    ],
+  },
+  {
+    id: "zaikuu",
+    title: "ZaiKuu — Web Landing Page",
+    short: "Responsive Next.js landing page showcasing ZaiKuu for students, vendors, and campus onboarding.",
+    category: "software",
+    categoryLabel: "Software & Cloud",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
+    featured: false,
+    size: "small",
+    diagram: "zaikuu",
+    image: "https://picsum.photos/seed/zaikuu-web/1200/800",
+    github: "https://github.com/scientistPargain",
+    overview:
+      "A responsive web landing page showcasing ZaiKuu features for students, vendors, and campus onboarding, aligned with the mobile app experience.",
+    architecture: [
+      "Next.js/React frontend delivers responsive product messaging",
+      "Modular UI components present student, vendor, and onboarding flows",
+      "Design aligned with the ZaiKuu mobile app experience",
+    ],
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    challenges: [
+      "Communicated multiple user audiences clearly in one landing experience.",
+      "Built modular UI components that stayed consistent with the mobile product.",
+    ],
+    specs: [
+      { label: "Frontend", value: "Next.js/React" },
+      { label: "Styling", value: "Tailwind CSS" },
+      { label: "Year", value: "2026" },
+    ],
+  },
+  {
+    id: "joystick-mouse",
+    title: "joystick_mouse — ESP32 PC Controller",
+    short: "Thumb-joystick PC controller with ESP32, Python backend, and web telemetry dashboard.",
+    category: "embedded",
+    categoryLabel: "Embedded & Systems",
+    tags: ["ESP32", "Python", "Web Dashboard", "HID"],
+    featured: false,
+    size: "small",
+    diagram: "joystick",
+    image: "https://picsum.photos/seed/joystick-mouse/1200/800",
+    github: "https://github.com/scientistPargain/joystick_mouse",
+    overview:
+      "A thumb-joystick PC controller and pointer interface combining an ESP32 with a modular Python backend, multi-mode toggles, and web-dashboard telemetry.",
+    architecture: [
+      "ESP32 reads thumb-joystick input and sends control signals",
+      "Modular Python backend translates inputs into pointer/control actions",
+      "Web dashboard exposes telemetry, modes, and tuning controls",
+    ],
+    stack: ["ESP32", "Python", "Web Dashboard", "HID Control"],
+    challenges: [
+      "Balanced responsiveness with dynamic speed scaling and precision sniper mode.",
+      "Built a modular backend that supports multi-mode toggles and telemetry.",
+    ],
+    specs: [
+      { label: "MCU", value: "ESP32" },
+      { label: "Backend", value: "Python" },
+      { label: "Year", value: "2026" },
+    ],
+  },
+  {
     id: "ac-motor",
     title: "Smart 2 HP AC Motor Controller & Telemetry",
     short: "ESP32 industrial IoT control with SSR switching, current/RPM sensing, and web dashboard.",
@@ -129,6 +227,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "motor",
+    image: "https://picsum.photos/seed/ac-motor/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "An industrial-grade IoT motor control unit for a 2 HP AC motor with local readout and live web telemetry.",
     architecture: [
@@ -158,6 +258,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "stream",
+    image: "https://picsum.photos/seed/criclly-stream/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "An ultra-low-latency local Wi-Fi pipeline syncing up to 5 Android phones into MediaMTX and OBS Studio for streaming and offline recording.",
     architecture: [
@@ -178,31 +280,33 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "zaikuu",
-    title: "Zaikuu (Full-Stack Web Platform)",
-    short: "Next.js + Supabase product with real-time state, responsive UI, and user feedback loops.",
+    id: "nandhaurui",
+    title: "nandhaurUi — Frontend UI Component Library",
+    short: "Modular React/TypeScript UI component library focused on reusable styling and clean states.",
     category: "software",
     categoryLabel: "Software & Cloud",
-    tags: ["Next.js", "Supabase", "Tailwind", "Realtime"],
+    tags: ["React", "TypeScript", "Tailwind CSS", "UI Library"],
     featured: false,
     size: "small",
-    diagram: "zaikuu",
+    diagram: "ui",
+    image: "https://picsum.photos/seed/nandhaur-ui/1200/800",
+    github: "https://github.com/scientistPargain/nandhaurUi",
     overview:
-      "An end-to-end full-stack web platform built with modern React tooling, real-time database state, and active user-testing feedback loops.",
+      "A modular frontend UI component library and layout system focused on reusable styling, clean interface states, and consistent composition.",
     architecture: [
-      "Next.js/React frontend delivers responsive UI",
-      "Supabase handles auth, data, and real-time state",
-      "User feedback loops inform iterative product changes",
+      "Reusable React components form the UI primitives",
+      "TypeScript types enforce predictable component APIs",
+      "Tailwind utility patterns keep styling consistent and composable",
     ],
-    stack: ["Next.js", "React", "Tailwind CSS", "Supabase", "TypeScript"],
+    stack: ["React", "TypeScript", "Tailwind CSS"],
     challenges: [
-      "Kept UI responsive while reflecting real-time backend state changes.",
-      "Shipped quickly while incorporating active user-testing feedback.",
+      "Designed reusable components without over-abstracting simple UI needs.",
+      "Maintained clean interface states across a modular layout system.",
     ],
     specs: [
-      { label: "Frontend", value: "Next.js/React" },
-      { label: "Backend", value: "Supabase" },
-      { label: "Mode", value: "Realtime" },
+      { label: "Type", value: "UI Library" },
+      { label: "Stack", value: "React + TS" },
+      { label: "Year", value: "2026" },
     ],
   },
   {
@@ -215,6 +319,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "rover",
+    image: "https://picsum.photos/seed/rp2040-rover/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "A custom rover platform replacing inefficient L298N BJT drivers with low-RDS(on) MOSFETs, controlled by an RP2040 with sensing and actuation.",
     architecture: [
@@ -244,6 +350,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "hid",
+    image: "https://picsum.photos/seed/esp32-hid/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "Custom C++ firmware that turns an analog joystick into a multi-mode USB/BLE HID peripheral for a compact keyboard workflow.",
     architecture: [
@@ -264,6 +372,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "scrapper-v1",
+    title: "scrapper_v1 — Python Data Extraction Utility",
+    short: "Python utility to automate scraping and structuring target web content for downstream use.",
+    category: "software",
+    categoryLabel: "Software & Cloud",
+    tags: ["Python", "Scraping", "Automation", "Data"],
+    featured: false,
+    size: "small",
+    diagram: "scraper",
+    image: "https://picsum.photos/seed/scrapper-v1/1200/800",
+    github: "https://github.com/scientistPargain/scrapper_v1",
+    overview:
+      "A Python data-extraction utility that automates scraping and structuring target web content for downstream use.",
+    architecture: [
+      "Input targets define web sources to extract",
+      "Python scraping logic collects and normalizes content",
+      "Structured output feeds downstream processing or analysis",
+    ],
+    stack: ["Python", "Web Scraping", "Data Structuring", "Automation"],
+    challenges: [
+      "Handled varied source content while keeping extraction output structured.",
+      "Automated a repeatable pipeline for downstream data use.",
+    ],
+    specs: [
+      { label: "Lang", value: "Python" },
+      { label: "Type", value: "Data Utility" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
     id: "transit",
     title: "University Transit Demand Platform & OpenWrt Home Lab",
     short: "Next.js/Supabase transit booking plus OpenWrt, AdGuard, WireGuard/Tailscale lab.",
@@ -273,6 +411,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "transit",
+    image: "https://picsum.photos/seed/transit-homelab/1200/800",
+    github: "https://github.com/scientistPargain",
     overview:
       "A demand-driven university bus booking app paired with a custom home-lab networking stack for secure, filtered connectivity.",
     architecture: [
@@ -299,19 +439,19 @@ export const stackTiers: StackTier[] = [
     id: "app-cloud",
     label: "04 // Application & Cloud",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Node.js", ".NET / C#", "Supabase", "Azure Cosmos DB"],
-    relatedProjectIds: ["zaikuu", "criclly", "transit"],
+    relatedProjectIds: ["zaikuu-app", "zaikuu", "criclly", "transit", "nandhaurui", "scrapper-v1"],
   },
   {
     id: "data",
     label: "03 // Data & Intelligence",
     items: ["Python", "NumPy", "Pandas", "SciPy", "Matplotlib", "Jupyter", "Statistical Analysis"],
-    relatedProjectIds: ["drone", "ac-motor", "transit"],
+    relatedProjectIds: ["drone", "ac-motor", "transit", "scrapper-v1", "joystick-mouse"],
   },
   {
     id: "firmware",
     label: "02 // Firmware & Real-Time",
     items: ["C/C++", "ESP32", "STM32 (CubeMX / Betaflight)", "RP2040", "Raspberry Pi", "WebRTC / RTMP", "BLE HID"],
-    relatedProjectIds: ["drone", "ac-motor", "rover", "hid", "criclly"],
+    relatedProjectIds: ["drone", "ac-motor", "rover", "hid", "criclly", "joystick-mouse"],
   },
   {
     id: "hardware",
@@ -323,12 +463,12 @@ export const stackTiers: StackTier[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    period: "Engineering Work",
-    title: "Full-Stack & .NET Backend Engineering",
-    org: "Production Software",
+    period: "Apr 2024 — Present",
+    title: "Software Development Engineer Intern (SDE Intern)",
+    org: "Shipotle Technologies Private Limited",
     detail:
-      "Contributed to full-stack and .NET backend systems with query optimization, caching, and Next.js production deployments focused on performance and reliability.",
-    tags: [".NET", "Caching", "Next.js", "Performance"],
+      "Developed full-stack web applications with Next.js SSR, designed reusable React components, and built production-ready React Native apps with REST APIs, authentication, push notifications, and real-time features.",
+    tags: ["Next.js", "React Native", "Expo", "REST APIs"],
   },
   {
     period: "Leadership",
@@ -345,11 +485,11 @@ export const terminalCommands: Record<string, string> = {
   whoami:
     "Deepanshu Pargain — Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science student. I build across silicon, firmware, and cloud.",
   projects:
-    "8 projects loaded: FPV Drone, Combat Bot, AC Motor Controller, Criclly, Zaikuu, MOSFET Rover, HID Macro Controller, Transit + Home Lab. Type 'hardware' or 'stack' for details.",
+    "12 projects loaded: FPV Drone, Combat Bot, ZaiKuu App, ZaiKuu Web, joystick_mouse, AC Motor, Criclly, nandhaurUi, MOSFET Rover, HID Controller, scrapper_v1, Transit + Home Lab.",
   hardware:
     "STM32F411 • ESP32 • RP2040 • Custom PCB • MOSFET H-Bridge • SSR-90 DA • SCT-013-030 • Drone/Combat robotics systems.",
   stack:
-    "App: Next.js/React/TS/.NET/Supabase | Data: Python/NumPy/Pandas | Firmware: C/C++/ESP32/STM32/RP2040 | Infra: OpenWrt/Linux/WireGuard.",
+    "App: Next.js/React/TS/React Native/Supabase | Data: Python/NumPy/Pandas | Firmware: C/C++/ESP32/STM32/RP2040 | Infra: OpenWrt/Linux/WireGuard.",
   contact:
     `Email: ${profile.email} | GitHub: ${profile.github} | LinkedIn: ${profile.linkedin}`,
 };

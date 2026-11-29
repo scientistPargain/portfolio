@@ -101,6 +101,37 @@ export function ProjectDiagram({ type }: { type: Project["diagram"] }) {
         <L x1={310} y1={60} x2={310} y2={75} /><L x1={310} y1={105} x2={310} y2={120} />
       </Frame>
     ),
+    mobile: (
+      <Frame>
+        <B x={30} y={55} w={80} h={70} t="Expo App" /><L x1={110} y1={90} x2={145} y2={90} />
+        <B x={147} y={60} w={95} h={60} t="Supabase" a /><L x1={242} y1={78} x2={280} y2={58} /><L x1={242} y1={102} x2={280} y2={122} />
+        <B x={282} y={40} w={105} h={34} t="Realtime Orders" /><B x={282} y={104} w={105} h={34} t="Auth/Vendors" />
+      </Frame>
+    ),
+    joystick: (
+      <Frame>
+        <B x={20} y={70} w={80} h={40} t="Joystick" /><L x1={100} y1={90} x2={130} y2={90} />
+        <B x={132} y={60} w={80} h={60} t="ESP32" a /><L x1={212} y1={90} x2={242} y2={90} />
+        <B x={244} y={70} w={80} h={40} t="Python" /><L x1={324} y1={90} x2={350} y2={90} />
+        <B x={352} y={70} w={48} h={40} t="PC/UI" />
+        <L x1={284} y1={110} x2={284} y2={140} /><B x={244} y={142} w={80} h={28} t="Dashboard" />
+      </Frame>
+    ),
+    ui: (
+      <Frame>
+        <B x={30} y={65} w={90} h={50} t="UI Tokens" /><L x1={120} y1={90} x2={150} y2={90} />
+        <B x={152} y={55} w={100} h={70} t="Components" a /><L x1={252} y1={75} x2={290} y2={58} /><L x1={252} y1={105} x2={290} y2={122} />
+        <B x={292} y={40} w={95} h={34} t="Layouts" /><B x={292} y={104} w={95} h={34} t="App States" />
+      </Frame>
+    ),
+    scraper: (
+      <Frame>
+        <B x={25} y={70} w={80} h={40} t="Targets" /><L x1={105} y1={90} x2={135} y2={90} />
+        <B x={137} y={60} w={90} h={60} t="Python Bot" a /><L x1={227} y1={90} x2={257} y2={90} />
+        <B x={259} y={70} w={75} h={40} t="Parser" /><L x1={334} y1={90} x2={360} y2={90} />
+        <B x={362} y={70} w={38} h={40} t="Data" />
+      </Frame>
+    ),
   };
   return <div className="h-36 w-full sm:h-40">{diagrams[type]}</div>;
 }
