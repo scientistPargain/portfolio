@@ -43,7 +43,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
 
   return (
     <section id="contact" className="px-4 py-20 sm:px-6 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1fr]">
+      <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1fr_1fr]">
         <motion.div {...fade(0)}>
           <p className="section-label mb-3">05 // Uplink</p>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Let&apos;s build something precise.</h2>
@@ -93,7 +93,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
           </div>
         </motion.form>
       </div>
-      <footer className="mx-auto mt-16 flex max-w-6xl flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-[11px] text-[var(--steel)] sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto mt-16 flex max-w-[1440px] flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-[11px] text-[var(--steel)] sm:flex-row sm:items-center sm:justify-between">
         <span>{profile.monogram} — {profile.name}</span>
         <span>Built with precision. © {new Date().getFullYear()}</span>
       </footer>

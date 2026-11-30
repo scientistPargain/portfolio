@@ -69,7 +69,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       <Spotlight />
       <Nav />
       <main className="relative z-10 px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1440px]">
           <Reveal>
             <Link href="/#work" className="inline-flex items-center gap-2 font-mono text-xs text-[var(--muted)] transition hover:text-[var(--cyan)]">
               <ArrowLeft size={14} /> Back to projects

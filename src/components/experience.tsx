@@ -7,7 +7,7 @@ export function ExperienceSection() {
   const reduce = useReducedMotion();
   return (
     <section id="experience" className="px-4 py-20 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1440px]">
         <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55 }}>
           <p className="section-label mb-3">04 // Lab Logs</p>
           <h2 className="mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">Engineering Experience</h2>

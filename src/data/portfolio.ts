@@ -70,7 +70,7 @@ export const profile = {
   monogram: "DP // 01",
   name: "Deepanshu Pargain",
   role: "Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science Student",
-  headline: "Engineering across bare-metal silicon and cloud-scale software.",
+  headline: "Engineering across robotics, embedded systems, and cloud-scale software.",
   subtext:
     "I build full-stack systems, custom flight controllers and robots, and data-driven tools—shipping work that spans firmware, hardware, and production web platforms.",
   location: "Haldwani, Uttarakhand, India",
