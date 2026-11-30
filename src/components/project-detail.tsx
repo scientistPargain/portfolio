@@ -37,8 +37,8 @@ function MediaItem({ item }: { item: NonNullable<Project["media"]>[number] }) {
   if (item.type === "embed") {
     return (
       <div className="hairline overflow-hidden rounded-2xl bg-[var(--surface)]">
-        <div className="aspect-video w-full bg-black/30">
-          <iframe src={item.src} title={item.alt} className="h-full w-full" allow="autoplay; fullscreen" loading="lazy" />
+        <div className="aspect-video w-full overflow-hidden bg-black/30">
+          <iframe src={item.src} title={item.alt} className="h-[125%] w-[125%] origin-top-left scale-[0.8]" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-[var(--muted)]">
           <span>{item.caption || item.alt}</span>
