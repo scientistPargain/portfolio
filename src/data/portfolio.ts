@@ -129,7 +129,7 @@ export const projects: Project[] = [
       { label: "GitHub", url: "https://github.com/lab685/zaikuu" },
     ],
     media: [
-      { type: "image", src: "https://picsum.photos/seed/zaikuu-1/1200/800", alt: "Zaikuu app preview", caption: "Zaikuu mobile ordering experience." },
+      { type: "image", src: "/images/projects/zaikuu/zaikuu_1.png", alt: "Zaikuu mobile ordering experience", caption: "Zaikuu mobile ordering experience." },
       { type: "image", src: "https://picsum.photos/seed/zaikuu-2/1200/800", alt: "Zaikuu landing page", caption: "Landing page for students, vendors, and campus onboarding." },
     ],
     overview:
