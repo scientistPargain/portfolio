@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { stackTiers } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -10,22 +11,27 @@ export function StackSection({
   activeTier: string | null;
   onActiveTier: (id: string | null) => void;
 }) {
+  const reduce = useReducedMotion();
   return (
     <section id="stack" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10">
+        <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55 }} className="mb-10">
           <p className="section-label mb-3">03 // Layered Architecture</p>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">System Stack</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
             Four layers, from application interfaces down to hardware and infrastructure. Select a layer to highlight related projects.
           </p>
-        </div>
+        </motion.div>
         <div className="space-y-3">
           {stackTiers.map((tier, idx) => {
             const active = activeTier === tier.id;
             return (
-              <button
+              <motion.button
                 key={tier.id}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 onClick={() => onActiveTier(active ? null : tier.id)}
                 onMouseEnter={() => onActiveTier(tier.id)}
                 onMouseLeave={() => onActiveTier(null)}
@@ -56,7 +62,7 @@ export function StackSection({
                   </div>
                 </div>
                 <div className="mt-4 h-px w-full bg-gradient-to-r from-[rgba(56,189,248,0.22)] via-[rgba(56,189,248,0.06)] to-transparent" style={{ opacity: 1 - idx * 0.15 }} />
-              </button>
+              </motion.button>
             );
           })}
         </div>
