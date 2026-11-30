@@ -1,5 +1,28 @@
 export type ProjectCategory = "software" | "robotics" | "embedded";
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface ProjectMedia {
+  type: "image" | "video" | "embed";
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectHighlight {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface ProjectFeature {
+  title: string;
+  description: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -9,10 +32,18 @@ export interface Project {
   tags: string[];
   featured: boolean;
   size: "large" | "small";
-  diagram: "drone" | "combat" | "motor" | "stream" | "zaikuu" | "rover" | "hid" | "transit" | "mobile" | "ui" | "scraper" | "joystick";
+  diagram: "drone" | "combat" | "motor" | "zaikuu" | "rover" | "joystick" | "scraper" | "openwrt";
   image: string;
   github?: string;
   live?: string;
+  status?: string;
+  role?: string;
+  platforms?: string[];
+  originStory?: string[];
+  highlights?: ProjectHighlight[];
+  featureGroups?: ProjectFeature[];
+  media?: ProjectMedia[];
+  links?: ProjectLink[];
   overview: string;
   architecture: string[];
   stack: string[];
@@ -48,7 +79,7 @@ export const profile = {
   github: "https://github.com/scientistPargain",
   linkedin: "https://linkedin.com/in/deepanshupargain",
   resume: "https://scientistpargain.github.io/my-resume/",
-  avatar: "https://picsum.photos/seed/deepanshu-profile/800/800",
+  avatar: "/images/me1.png",
 } as const;
 
 export const navLinks = [
@@ -67,6 +98,61 @@ export const projectFilters = [
 
 export const projects: Project[] = [
   {
+    id: "zaikuu-app",
+    title: "Zaikuu",
+    short: "Connecting students with local vendors for fresh, affordable meals.",
+    category: "software",
+    categoryLabel: "Software & Cloud",
+    tags: ["Next.js", "React Native", "Supabase", "FCM", "TypeScript"],
+    featured: true,
+    size: "large",
+    diagram: "zaikuu",
+    image: "https://picsum.photos/seed/zaikuu-cover/1200/800",
+    github: "https://github.com/lab685/zaikuu",
+    live: "https://zaikuu-landing.vercel.app/",
+    status: "Live on Google Play",
+    role: "Solo Founder & Full-Stack Engineer (End-to-End Ownership)",
+    platforms: ["Web App", "Dedicated Landing Page", "Android App (Live on Google Play)"],
+    originStory: [
+      "When I arrived on campus in my first year, I had no idea you could actually order food from local shops. There was no central directory, no app, and no obvious way to know what was available unless you explored enough on your own.",
+      "By my second year, I finally discovered the workaround: saving dozens of local shop numbers, calling them up, messaging them on WhatsApp, and repeatedly asking for photos of their menus every time I wanted to order. While it worked, the entire experience was fragmented and frustrating—cluttering my contacts just to place a simple meal order.",
+      "I realized thousands of students were dealing with the exact same friction. I built Zaikuu to bridge that gap—turning a scattered, word-of-mouth WhatsApp routine into a seamless, real-time digital ordering experience where menus, shops, and orders live in one place.",
+    ],
+    highlights: [
+      { label: "Ownership", value: "End-to-End", detail: "Architected and built the web app, dedicated marketing landing page, backend infrastructure, and Android mobile application from scratch." },
+      { label: "Beta Testing", value: "30 Users", detail: "Organized and ran a structured closed testing phase with 30 campus users, conducting live 10–15 minute usability sessions to catch UI bottlenecks and edge-case bugs prior to launch." },
+      { label: "Production", value: "Google Play", detail: "Navigated app signing, Play Console compliance, store assets, and release tracks to successfully deploy Zaikuu to production on the Google Play Store." },
+    ],
+    links: [
+      { label: "Live Website / Landing Page", url: "https://zaikuu-landing.vercel.app/" },
+      { label: "Google Play Store", url: "https://play.google.com/store/apps/details?id=com.deepanshu_pargain.zaikuu" },
+      { label: "GitHub", url: "https://github.com/lab685/zaikuu" },
+    ],
+    media: [
+      { type: "image", src: "https://picsum.photos/seed/zaikuu-1/1200/800", alt: "Zaikuu app preview", caption: "Zaikuu mobile ordering experience." },
+      { type: "image", src: "https://picsum.photos/seed/zaikuu-2/1200/800", alt: "Zaikuu landing page", caption: "Landing page for students, vendors, and campus onboarding." },
+    ],
+    overview:
+      "Zaikuu connects students with local vendors for fresh, affordable meals—turning a fragmented WhatsApp ordering routine into a seamless, real-time digital ordering experience across web and Android.",
+    architecture: [
+      "Next.js/React web app and landing page for product discovery and onboarding",
+      "Expo/React Native Android app for student ordering and vendor workflows",
+      "Supabase PostgreSQL, Auth, Realtime, and RLS secure and sync data",
+      "Firebase Cloud Messaging delivers order status alerts across app states",
+    ],
+    stack: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Expo / React Native", "Supabase (PostgreSQL, Auth, Realtime, RLS)", "Firebase Cloud Messaging (FCM)", "Vercel", "Google Play Console"],
+    challenges: [
+      "Reliable Push Notifications (FCM & Android Lifecycle): Implemented end-to-end Google Push Notifications for instant order status alerts across foreground, background, and killed app states—handling device token refreshes, Android notification channels, and delivery reliability on varied student devices.",
+      "Real-Time Order & Menu State Synchronization: Engineered live order tracking and dynamic menu availability using Supabase Realtime subscriptions, preventing race conditions and ensuring students and vendors see instant status changes without manual refreshes.",
+      "Cross-Platform Consistency & Data Security: Unified data models and API workflows across the Next.js web platform/landing page and the Android mobile app, enforced by PostgreSQL Row-Level Security (RLS) policies to keep student orders and vendor dashboards strictly isolated and secure.",
+    ],
+    specs: [
+      { label: "Role", value: "Solo Founder / Full-Stack" },
+      { label: "Platforms", value: "Web + Android" },
+      { label: "Status", value: "Live on Play Store" },
+    ],
+  },
+  {
     id: "drone",
     title: "Custom FPV / Autonomous Drone Platform",
     short: "STM32 flight firmware, PID tuning, telemetry, and flight diagnostics.",
@@ -76,10 +162,16 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     diagram: "drone",
-    image: "https://picsum.photos/seed/drone-fpv/1200/800",
+    image: "/images/projects/drone/drone-1.jpg",
     github: "https://github.com/scientistPargain",
     overview:
       "A custom FPV/autonomous drone platform built around compiled-from-source flight control firmware, tuned control loops, and hardware-software flight diagnostics.",
+    media: [
+      { type: "image", src: "/images/projects/drone/drone-1.jpg", alt: "FPV drone build", caption: "Drone build and test setup (placeholder — replace with your photo)." },
+      { type: "image", src: "/images/projects/drone/drone-2.jpg", alt: "Drone electronics", caption: "Flight controller and electronics layout (placeholder)." },
+      { type: "image", src: "/images/projects/drone/drone-3.jpg", alt: "Drone flight test", caption: "Flight test / tuning session (placeholder)." },
+      { type: "embed", src: "https://drive.google.com/file/d/DRIVE_FILE_ID/preview", alt: "Drone flight video", caption: "Replace DRIVE_FILE_ID with your Google Drive file ID (Share → Anyone with link → embed /preview URL)." },
+    ],
     architecture: [
       "Pilot/RC input → receiver → STM32F411 flight controller",
       "Betaflight firmware compiled from source with custom tuning",
@@ -100,121 +192,85 @@ export const projects: Project[] = [
   {
     id: "combat-bot",
     title: "Combat Robotics / Battle Bot",
-    short: "High-torque drivetrain, custom motor control, and impact-resilient electronics.",
+    short: "High-torque combat bot with custom 3D-designed blade, Vicharak Shrike Lite control, and impact-resilient electronics.",
     category: "robotics",
     categoryLabel: "Robotics & Drones",
-    tags: ["Drivetrain", "High-Current", "Ruggedized"],
+    tags: ["Vicharak Shrike Lite", "Fusion 360", "High-Current", "Combat Robotics"],
     featured: true,
     size: "large",
     diagram: "combat",
-    image: "https://picsum.photos/seed/combat-bot/1200/800",
+    image: "/images/projects/combat-bot/bot-1.jpg",
     github: "https://github.com/scientistPargain",
     overview:
-      "A combat robot engineered for high-torque drive, reliable weapon actuation, and electronics packaging that survives impacts.",
-    architecture: [
-      "Operator control → radio/logic layer → motor controllers",
-      "High-current power stage feeds drivetrain and weapon actuator",
-      "Ruggedized chassis isolates electronics from shock and vibration",
+      "A combat robot engineered for high-torque drive, reliable weapon actuation, and electronics packaging that survives impacts. The bot features a top-mounted blade with a 3D model designed in-house, controlled by a Vicharak Shrike Lite microcontroller.",
+    links: [
+      { label: "Cirkit Designer Schematic", url: "https://app.cirkitdesigner.com/project/10858022-286f-4d64-808b-f5f440a3ebc0" },
     ],
-    stack: ["Motor Control", "Power Electronics", "Mechanical Design", "Embedded Logic"],
+    media: [
+      { type: "image", src: "/images/projects/combat-bot/bot-sketch.jpg", alt: "Battle bot sketch", caption: "Initial design sketch (replace with your sketch)." },
+      { type: "image", src: "/images/projects/combat-bot/bot-1.jpg", alt: "Battle bot CAD/render", caption: "CAD / 3D model render designed in Fusion 360 (placeholder)." },
+      { type: "image", src: "/images/projects/combat-bot/bot-2.jpg", alt: "Battle bot build", caption: "Bot build/photo (placeholder — replace with real photo/video still)." },
+      { type: "embed", src: "https://app.cirkitdesigner.com/project/10858022-286f-4d64-808b-f5f440a3ebc0", alt: "Cirkit Designer schematic", caption: "Circuit schematic on Cirkit Designer. If the embed is blocked by the site, use the link above to open it directly." },
+    ],
+    architecture: [
+      "Operator control → radio/logic layer → Vicharak Shrike Lite microcontroller",
+      "High-current power stage feeds drivetrain and top-blade weapon actuator",
+      "Custom 3D-designed blade and ruggedized chassis handle impact loads",
+      "Electronics packaging isolates sensitive components from shock and vibration",
+    ],
+    stack: ["Vicharak Shrike Lite", "Fusion 360", "3D Modeling", "Motor Control", "Power Electronics", "Mechanical Design"],
     challenges: [
-      "Balanced high-current delivery with thermal and electrical resilience.",
-      "Packaged electronics to remain serviceable under impact stress.",
+      "Balanced high-current delivery with thermal and electrical resilience during combat loads.",
+      "Designed a custom 3D-modeled top blade and packaged electronics to remain serviceable under impact stress.",
     ],
     specs: [
-      { label: "Drive", value: "High-torque" },
-      { label: "Power", value: "High-current" },
-      { label: "Design", value: "Impact-resilient" },
-    ],
-  },
-  {
-    id: "zaikuu-app",
-    title: "ZaiKuu — Campus Commerce App",
-    short: "React Native campus commerce app with real-time orders, tracking, and vendor workflows.",
-    category: "software",
-    categoryLabel: "Software & Cloud",
-    tags: ["React Native", "Expo", "TypeScript", "Supabase"],
-    featured: true,
-    size: "large",
-    diagram: "mobile",
-    image: "https://picsum.photos/seed/zaikuu-mobile/1200/800",
-    github: "https://github.com/scientistPargain",
-    overview:
-      "A campus commerce mobile application connecting college students with local vendors for ordering, real-time order tracking, and promotions.",
-    architecture: [
-      "React Native/Expo app delivers student and vendor flows",
-      "Supabase handles auth, typed data models, and backend workflows",
-      "Real-time updates power order tracking and promotions",
-    ],
-    stack: ["React Native", "Expo", "TypeScript", "Supabase"],
-    challenges: [
-      "Structured typed data models and backend workflows for reliable campus commerce.",
-      "Kept ordering and tracking experiences responsive in real time.",
-    ],
-    specs: [
-      { label: "Platform", value: "Mobile (Expo)" },
-      { label: "Backend", value: "Supabase" },
-      { label: "Year", value: "2026" },
-    ],
-  },
-  {
-    id: "zaikuu",
-    title: "ZaiKuu — Web Landing Page",
-    short: "Responsive Next.js landing page showcasing ZaiKuu for students, vendors, and campus onboarding.",
-    category: "software",
-    categoryLabel: "Software & Cloud",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
-    featured: false,
-    size: "small",
-    diagram: "zaikuu",
-    image: "https://picsum.photos/seed/zaikuu-web/1200/800",
-    github: "https://github.com/scientistPargain",
-    overview:
-      "A responsive web landing page showcasing ZaiKuu features for students, vendors, and campus onboarding, aligned with the mobile app experience.",
-    architecture: [
-      "Next.js/React frontend delivers responsive product messaging",
-      "Modular UI components present student, vendor, and onboarding flows",
-      "Design aligned with the ZaiKuu mobile app experience",
-    ],
-    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    challenges: [
-      "Communicated multiple user audiences clearly in one landing experience.",
-      "Built modular UI components that stayed consistent with the mobile product.",
-    ],
-    specs: [
-      { label: "Frontend", value: "Next.js/React" },
-      { label: "Styling", value: "Tailwind CSS" },
-      { label: "Year", value: "2026" },
+      { label: "MCU", value: "Vicharak Shrike Lite" },
+      { label: "Weapon", value: "Top blade (3D designed)" },
+      { label: "CAD", value: "Fusion 360" },
     ],
   },
   {
     id: "joystick-mouse",
-    title: "joystick_mouse — ESP32 PC Controller",
-    short: "Thumb-joystick PC controller with ESP32, Python backend, and web telemetry dashboard.",
+    title: "ESP32 PC Controller (joystick_mouse)",
+    short: "A multi-mode USB/BLE HID macro & navigation controller with a real-time web configuration dashboard.",
     category: "embedded",
     categoryLabel: "Embedded & Systems",
-    tags: ["ESP32", "Python", "Web Dashboard", "HID"],
+    tags: ["ESP32", "C++", "USB/BLE HID", "Web Dashboard"],
     featured: false,
     size: "small",
     diagram: "joystick",
     image: "https://picsum.photos/seed/joystick-mouse/1200/800",
     github: "https://github.com/scientistPargain/joystick_mouse",
-    overview:
-      "A thumb-joystick PC controller and pointer interface combining an ESP32 with a modular Python backend, multi-mode toggles, and web-dashboard telemetry.",
-    architecture: [
-      "ESP32 reads thumb-joystick input and sends control signals",
-      "Modular Python backend translates inputs into pointer/control actions",
-      "Web dashboard exposes telemetry, modes, and tuning controls",
+    status: "In Progress / Polishing",
+    role: "Hardware & Embedded Firmware Engineer (End-to-End Hardware + Software)",
+    originStory: [
+      "I daily-drive a compact 60% mechanical keyboard. While I love the desk space it saves, constantly relying on Fn key combinations just to use arrow keys quickly became a bottleneck during coding and text navigation.",
+      "Instead of buying an external macro pad, I decided to build my own dedicated joystick controller using an ESP32 to act as physical arrow keys. Once the basic prototype worked, I realized a single-purpose stick was leaving potential on the table—so I evolved it into a 4-mode HID PC controller complete with a custom configuration dashboard to tune sensitivity, deadzones, and behavior on the fly.",
     ],
-    stack: ["ESP32", "Python", "Web Dashboard", "HID Control"],
+    featureGroups: [
+      { title: "Arrow Mode (Precision Navigation)", description: "Translates analog thumbstick deflections into crisp, debounced 4-way directional arrow keystrokes (Up, Down, Left, Right) for effortless code navigation without modifier keys." },
+      { title: "Cursor Mode + Precision Toggle", description: "Functions as a smooth, responsive desktop mouse with dynamic acceleration, paired with a Precision Mode that drops cursor velocity for pixel-accurate UI and design adjustments." },
+      { title: "Scroll & Tab-Switching Mode", description: "Maps vertical axis movement to smooth document/page scrolling while binding horizontal deflection to browser tab switching (Ctrl+Tab / Ctrl+Shift+Tab)." },
+      { title: "Media Control Mode", description: "Turns the controller into a tactile desk media hub: press the joystick button to Play/Pause, tilt Left/Right to skip or rewind tracks, and push Up/Down to adjust system volume." },
+    ],
+    overview:
+      "A multi-mode USB/BLE HID macro and navigation controller with a real-time web configuration dashboard, built to make compact-keyboard workflows faster and more tactile.",
+    architecture: [
+      "Analog thumbstick input sampled by ESP32 firmware",
+      "Mode engine switches Arrow/Cursor/Scroll+Tab/Media behaviors",
+      "USB/BLE HID outputs commands to the host with low-latency polling",
+      "Web dashboard tunes deadzones, speed, and precision; profiles persist in NVS",
+    ],
+    stack: ["ESP32", "C++ / Arduino / PlatformIO", "USB/BLE HID Protocol", "Analog Thumbstick", "Web Dashboard (HTML/CSS/JS / Web Serial or Wi-Fi)", "Non-Volatile Storage (NVS)"],
     challenges: [
-      "Balanced responsiveness with dynamic speed scaling and precision sniper mode.",
-      "Built a modular backend that supports multi-mode toggles and telemetry.",
+      "Native HID Implementation & Low-Latency Input Polling: Configured the ESP32 as a plug-and-play Human Interface Device (HID)—requiring zero third-party PC drivers—while balancing ADC polling rates, axis debouncing, and smooth velocity curves so cursor and scroll inputs feel natural rather than jittery.",
+      "Live Configuration Dashboard & Persistent Calibration: Built a dedicated web dashboard allowing real-time tuning of axis deadzones, cursor/scroll speed multipliers, and precision-mode scaling, persisting custom profiles directly to the ESP32's flash memory.",
+      "Analog Noise Filtering & Multi-Mode State Management: Implemented dynamic deadzone calibration and exponential smoothing to eliminate analog potentiometer drift at rest, alongside clean mode-switching logic with immediate tactile/audio feedback so active inputs never get stuck across state transitions.",
     ],
     specs: [
-      { label: "MCU", value: "ESP32" },
-      { label: "Backend", value: "Python" },
-      { label: "Year", value: "2026" },
+      { label: "Status", value: "Functional Prototype / Active Refinement" },
+      { label: "Modes", value: "4 HID modes" },
+      { label: "Storage", value: "NVS profiles" },
     ],
   },
   {
@@ -227,10 +283,15 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "motor",
-    image: "https://picsum.photos/seed/ac-motor/1200/800",
+    image: "/images/projects/ac-motor/ac-1.jpg",
     github: "https://github.com/scientistPargain",
     overview:
       "An industrial-grade IoT motor control unit for a 2 HP AC motor with local readout and live web telemetry.",
+    media: [
+      { type: "image", src: "/images/projects/ac-motor/ac-1.jpg", alt: "AC motor controller", caption: "Controller hardware (placeholder — replace with your photo)." },
+      { type: "image", src: "/images/projects/ac-motor/ac-2.jpg", alt: "AC motor telemetry setup", caption: "Telemetry/sensing setup (placeholder)." },
+      { type: "image", src: "/images/projects/ac-motor/ac-3.jpg", alt: "AC motor dashboard", caption: "Dashboard/local readout (placeholder)." },
+    ],
     architecture: [
       "ESP32 DevKit V1 orchestrates control, sensing, and UI",
       "Fotek SSR-90 DA switches AC load safely",
@@ -249,67 +310,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "criclly",
-    title: "Criclly Multi-Camera Local Streaming Engine",
-    short: "Low-latency local multi-phone streaming/recording into MediaMTX and OBS.",
-    category: "software",
-    categoryLabel: "Software & Cloud",
-    tags: ["WebRTC", "RTMP", "MediaMTX", "OBS"],
-    featured: false,
-    size: "small",
-    diagram: "stream",
-    image: "https://picsum.photos/seed/criclly-stream/1200/800",
-    github: "https://github.com/scientistPargain",
-    overview:
-      "An ultra-low-latency local Wi-Fi pipeline syncing up to 5 Android phones into MediaMTX and OBS Studio for streaming and offline recording.",
-    architecture: [
-      "Up to 5 Android phones capture video over local Wi-Fi",
-      "WebRTC/RTMP ingest flows into MediaMTX",
-      "OBS Studio consumes streams for live switching/recording",
-      "Offline recording pipeline preserves synchronized outputs",
-    ],
-    stack: ["WebRTC", "RTMP", "MediaMTX", "OBS Studio", "Android", "Local Wi-Fi"],
-    challenges: [
-      "Kept latency low while synchronizing multiple consumer devices locally.",
-      "Built a practical offline-capable recording workflow around live ingest.",
-    ],
-    specs: [
-      { label: "Cameras", value: "Up to 5 phones" },
-      { label: "Latency", value: "Ultra-low/local" },
-      { label: "Ingest", value: "WebRTC/RTMP" },
-    ],
-  },
-  {
-    id: "nandhaurui",
-    title: "nandhaurUi — Frontend UI Component Library",
-    short: "Modular React/TypeScript UI component library focused on reusable styling and clean states.",
-    category: "software",
-    categoryLabel: "Software & Cloud",
-    tags: ["React", "TypeScript", "Tailwind CSS", "UI Library"],
-    featured: false,
-    size: "small",
-    diagram: "ui",
-    image: "https://picsum.photos/seed/nandhaur-ui/1200/800",
-    github: "https://github.com/scientistPargain/nandhaurUi",
-    overview:
-      "A modular frontend UI component library and layout system focused on reusable styling, clean interface states, and consistent composition.",
-    architecture: [
-      "Reusable React components form the UI primitives",
-      "TypeScript types enforce predictable component APIs",
-      "Tailwind utility patterns keep styling consistent and composable",
-    ],
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    challenges: [
-      "Designed reusable components without over-abstracting simple UI needs.",
-      "Maintained clean interface states across a modular layout system.",
-    ],
-    specs: [
-      { label: "Type", value: "UI Library" },
-      { label: "Stack", value: "React + TS" },
-      { label: "Year", value: "2026" },
-    ],
-  },
-  {
     id: "rover",
     title: "Custom All-MOSFET H-Bridge & RP2040 Rover",
     short: "Hand-fabricated MOSFET H-bridge PCB with RP2040 sensing, avoidance, and actuation.",
@@ -319,10 +319,15 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "rover",
-    image: "https://picsum.photos/seed/rp2040-rover/1200/800",
+    image: "/images/projects/rover/rover-1.jpg",
     github: "https://github.com/scientistPargain",
     overview:
       "A custom rover platform replacing inefficient L298N BJT drivers with low-RDS(on) MOSFETs, controlled by an RP2040 with sensing and actuation.",
+    media: [
+      { type: "image", src: "/images/projects/rover/rover-1.jpg", alt: "RP2040 rover", caption: "Rover build (placeholder — replace with your photo)." },
+      { type: "image", src: "/images/projects/rover/rover-2.jpg", alt: "MOSFET H-bridge PCB", caption: "Custom MOSFET H-bridge PCB (placeholder)." },
+      { type: "image", src: "/images/projects/rover/rover-3.jpg", alt: "Rover testing", caption: "Navigation/obstacle testing (placeholder)." },
+    ],
     architecture: [
       "RP2040 handles control logic and sensor inputs",
       "Custom MOSFET H-bridge drives motors efficiently",
@@ -341,95 +346,77 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "hid",
-    title: "Multi-Mode ESP32 HID Macro Controller",
-    short: "ESP32 C++ firmware turning a joystick into USB/BLE HID with dynamic deadzones.",
-    category: "embedded",
-    categoryLabel: "Embedded & Systems",
-    tags: ["ESP32", "C++", "BLE HID", "USB HID"],
-    featured: false,
-    size: "small",
-    diagram: "hid",
-    image: "https://picsum.photos/seed/esp32-hid/1200/800",
-    github: "https://github.com/scientistPargain",
-    overview:
-      "Custom C++ firmware that turns an analog joystick into a multi-mode USB/BLE HID peripheral for a compact keyboard workflow.",
-    architecture: [
-      "Analog joystick input sampled by ESP32 firmware",
-      "Mode engine switches Arrow/Mouse/Scroll/Media mappings",
-      "USB/BLE HID outputs commands to host device",
-      "Piezo feedback confirms mode and actions",
-    ],
-    stack: ["ESP32", "C++", "USB HID", "BLE HID", "Piezo Feedback"],
-    challenges: [
-      "Implemented dynamic deadzones for reliable analog-to-action mapping.",
-      "Packed multiple HID modes into a small, responsive peripheral.",
-    ],
-    specs: [
-      { label: "Modes", value: "4 HID modes" },
-      { label: "Link", value: "USB/BLE" },
-      { label: "Input", value: "Analog joystick" },
-    ],
-  },
-  {
     id: "scrapper-v1",
-    title: "scrapper_v1 — Python Data Extraction Utility",
-    short: "Python utility to automate scraping and structuring target web content for downstream use.",
+    title: "Institutional Directory & Reverse Face Search Engine (scrapper_v1)",
+    short: "A multi-decade academic record indexer and facial-similarity search engine built to streamline student leadership coordination.",
     category: "software",
     categoryLabel: "Software & Cloud",
-    tags: ["Python", "Scraping", "Automation", "Data"],
+    tags: ["Python", "Search", "Face Embeddings", "Data Engineering"],
     featured: false,
     size: "small",
     diagram: "scraper",
     image: "https://picsum.photos/seed/scrapper-v1/1200/800",
     github: "https://github.com/scientistPargain/scrapper_v1",
-    overview:
-      "A Python data-extraction utility that automates scraping and structuring target web content for downstream use.",
-    architecture: [
-      "Input targets define web sources to extract",
-      "Python scraping logic collects and normalizes content",
-      "Structured output feeds downstream processing or analysis",
+    role: "Creator & Backend/Data Engineer",
+    originStory: [
+      "While serving as Vice Chairperson, I constantly needed to coordinate with students across different batches and departments—which meant repeatedly tracking down contact details and verifying student records scattered across unindexed, legacy college web pages.",
+      "Realizing that decades of public institutional records were buried in slow, hard-to-navigate pages, I built a Python-based ingestion and indexing pipeline to structure 20 to 50 years of historical student records into a fast, searchable local directory.",
+      "Why I Added Reverse Face Search: While testing the directory on my own profile, I discovered a classic legacy-database bug—someone else's photograph had been mistakenly mapped to my student ID. Rather than manually scrolling through thousands of batch photos to find who it belonged to, I engineered a reverse face-search pipeline using facial embeddings—successfully matching the mismatched photo to the right student profile in seconds.",
     ],
-    stack: ["Python", "Web Scraping", "Data Structuring", "Automation"],
+    featureGroups: [
+      { title: "Multi-Decade Record Ingestion & Normalization", description: "Automated Python pipeline that parses, cleans, and normalizes legacy HTML tables and semi-structured institutional web pages spanning 20–50 years of student batches." },
+      { title: "Sub-Second Multi-Attribute Search", description: "Indexed student records by name, roll/ID number, batch year, and department, turning slow manual lookups into instant queries for student council and event coordination." },
+      { title: "Embedding-Based Reverse Face Search", description: "Extracts facial feature vectors from profile photographs and computes cosine/Euclidean similarity to identify matching faces across the entire historical dataset—built originally to audit and resolve mislinked profile photos." },
+    ],
+    overview:
+      "A multi-decade academic record indexer and facial-similarity search engine built to streamline student leadership coordination, with fast attribute search and reverse face lookup.",
+    architecture: [
+      "Python ingestion pipeline parses and normalizes legacy institutional pages",
+      "Indexed datastore enables fast multi-attribute search queries",
+      "Face embedding pipeline pre-computes vectors for similarity search",
+      "Local web/CLI interface provides controlled administrative lookup",
+    ],
+    stack: ["Python", "BeautifulSoup / HTTPX / AsyncIO", "SQLite / PostgreSQL (Full-Text Search)", "OpenCV / Face Recognition (Embeddings & Vector Similarity)", "Local Web/CLI Search Interface"],
     challenges: [
-      "Handled varied source content while keeping extraction output structured.",
-      "Automated a repeatable pipeline for downstream data use.",
+      "Parsing Inconsistent Legacy Web Structures: Institutional pages spanning multiple decades used varying HTML schemas, broken encodings, and missing fields. Built resilient parsers with schema normalization, retry logic, and deduplication to maintain clean relational records.",
+      "Fast Facial Similarity Search Across Large Image Archives: Running brute-force image comparisons across thousands of historical student photos is slow. Pre-computed and serialized 128-D facial embeddings during ingestion so reverse image queries execute in milliseconds.",
+      "Ethical & Local-First Data Handling: Restricted ingestion strictly to publicly accessible institutional directories and kept the indexed datastore local/access-controlled for legitimate student-body administrative coordination.",
     ],
     specs: [
-      { label: "Lang", value: "Python" },
-      { label: "Type", value: "Data Utility" },
-      { label: "Year", value: "2025" },
+      { label: "Scope", value: "20–50 years records" },
+      { label: "Search", value: "FTS + face embeddings" },
+      { label: "Mode", value: "Local-first" },
     ],
   },
   {
-    id: "transit",
-    title: "University Transit Demand Platform & OpenWrt Home Lab",
-    short: "Next.js/Supabase transit booking plus OpenWrt, AdGuard, WireGuard/Tailscale lab.",
-    category: "software",
-    categoryLabel: "Software & Cloud",
-    tags: ["Next.js", "Supabase", "OpenWrt", "WireGuard"],
+    id: "openwrt-home-lab",
+    title: "OpenWrt Home Lab & Secure Network",
+    short: "Custom OpenWrt router firmware with AdGuard Home DNS filtering and WireGuard/Tailscale mesh networking.",
+    category: "embedded",
+    categoryLabel: "Embedded & Systems",
+    tags: ["OpenWrt", "AdGuard Home", "WireGuard", "Tailscale"],
     featured: false,
     size: "small",
-    diagram: "transit",
-    image: "https://picsum.photos/seed/transit-homelab/1200/800",
+    diagram: "openwrt",
+    image: "https://picsum.photos/seed/openwrt-lab/1200/800",
     github: "https://github.com/scientistPargain",
     overview:
-      "A demand-driven university bus booking app paired with a custom home-lab networking stack for secure, filtered connectivity.",
+      "A custom home-lab networking stack built on OpenWrt for secure, filtered connectivity, with DNS-level ad blocking and mesh remote access.",
     architecture: [
-      "Next.js + Supabase app captures GBPUAT ↔ Lalkuan demand",
-      "Booking data supports demand-driven transit planning",
-      "OpenWrt router runs AdGuard Home DNS filtering",
+      "OpenWrt router firmware provides customizable network control",
+      "AdGuard Home handles DNS filtering and ad/tracker blocking",
       "WireGuard/Tailscale provide secure mesh remote access",
+      "Network segmentation and policies isolate lab devices",
     ],
-    stack: ["Next.js", "Supabase", "OpenWrt", "AdGuard Home", "WireGuard", "Tailscale"],
+    stack: ["OpenWrt", "AdGuard Home", "WireGuard", "Tailscale", "Linux Networking"],
     challenges: [
-      "Modeled real transit demand with a simple, reliable booking flow.",
-      "Built a practical secure home-lab network with filtering and remote access.",
+      "Balanced security, filtering, and remote access without making the home network fragile.",
+      "Configured mesh access so devices remain reachable securely outside the local network.",
     ],
     specs: [
-      { label: "Route", value: "GBPUAT ↔ Lalkuan" },
-      { label: "Stack", value: "Next.js + Supabase" },
-      { label: "Lab", value: "OpenWrt mesh" },
+      { label: "Router", value: "OpenWrt" },
+      { label: "DNS", value: "AdGuard Home" },
+      { label: "Mesh", value: "WireGuard/Tailscale" },
     ],
   },
 ];
@@ -439,25 +426,25 @@ export const stackTiers: StackTier[] = [
     id: "app-cloud",
     label: "04 // Application & Cloud",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Node.js", ".NET / C#", "Supabase", "Azure Cosmos DB"],
-    relatedProjectIds: ["zaikuu-app", "zaikuu", "criclly", "transit", "nandhaurui", "scrapper-v1"],
+    relatedProjectIds: ["zaikuu-app", "scrapper-v1"],
   },
   {
     id: "data",
     label: "03 // Data & Intelligence",
     items: ["Python", "NumPy", "Pandas", "SciPy", "Matplotlib", "Jupyter", "Statistical Analysis"],
-    relatedProjectIds: ["drone", "ac-motor", "transit", "scrapper-v1", "joystick-mouse"],
+    relatedProjectIds: ["drone", "ac-motor", "scrapper-v1", "joystick-mouse"],
   },
   {
     id: "firmware",
     label: "02 // Firmware & Real-Time",
     items: ["C/C++", "ESP32", "STM32 (CubeMX / Betaflight)", "RP2040", "Raspberry Pi", "WebRTC / RTMP", "BLE HID"],
-    relatedProjectIds: ["drone", "ac-motor", "rover", "hid", "criclly", "joystick-mouse"],
+    relatedProjectIds: ["drone", "ac-motor", "rover", "joystick-mouse"],
   },
   {
     id: "hardware",
     label: "01 // Hardware & Infrastructure",
     items: ["Custom PCB Design", "MOSFET Power Stages", "Drone & Combat Robotics Systems", "OpenWrt", "Linux/WSL", "WireGuard", "Tailscale"],
-    relatedProjectIds: ["drone", "combat-bot", "ac-motor", "rover", "transit"],
+    relatedProjectIds: ["drone", "combat-bot", "ac-motor", "rover", "openwrt-home-lab"],
   },
 ];
 
@@ -485,9 +472,9 @@ export const terminalCommands: Record<string, string> = {
   whoami:
     "Deepanshu Pargain — Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science student. I build across silicon, firmware, and cloud.",
   projects:
-    "12 projects loaded: FPV Drone, Combat Bot, ZaiKuu App, ZaiKuu Web, joystick_mouse, AC Motor, Criclly, nandhaurUi, MOSFET Rover, HID Controller, scrapper_v1, Transit + Home Lab.",
+    "8 projects loaded: Zaikuu, FPV Drone, Combat Bot, ESP32 PC Controller, AC Motor Controller, MOSFET Rover, Institutional Face Search Engine, OpenWrt Home Lab.",
   hardware:
-    "STM32F411 • ESP32 • RP2040 • Custom PCB • MOSFET H-Bridge • SSR-90 DA • SCT-013-030 • Drone/Combat robotics systems.",
+    "STM32F411 • ESP32 • RP2040 • Vicharak Shrike Lite • Custom PCB • MOSFET H-Bridge • SSR-90 DA • SCT-013-030 • Drone/Combat robotics systems.",
   stack:
     "App: Next.js/React/TS/React Native/Supabase | Data: Python/NumPy/Pandas | Firmware: C/C++/ESP32/STM32/RP2040 | Infra: OpenWrt/Linux/WireGuard.",
   contact:

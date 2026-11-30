@@ -52,6 +52,7 @@ function Card({
             <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[var(--steel)]">
               <span className="text-[var(--cyan)]">{project.categoryLabel.toUpperCase()}</span>
               {project.featured && <span className="text-[var(--emerald)]">FLAGSHIP</span>}
+              {project.status && <span className="text-[var(--emerald)]">{project.status.toUpperCase()}</span>}
             </div>
             <h3 className="text-lg font-semibold tracking-tight text-[var(--text)] sm:text-xl">{project.title}</h3>
           </div>
