@@ -55,7 +55,7 @@ export function Hero({ onOpenCmd }: { onOpenCmd: () => void }) {
           </motion.div>
         </div>
         <motion.div {...(reduce ? {} : { initial: { opacity: 0, x: 24 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } })} className="relative">
-          <div className="absolute -inset-4 -z-10 rounded-3xl bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_60%)]" />
+          <div className="absolute inset-0 -z-10 rounded-3xl bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_60%)]" />
           <Terminal />
         </motion.div>
       </div>

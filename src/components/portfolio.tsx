@@ -53,7 +53,7 @@ export function Portfolio() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
       <Spotlight />
       <div className="relative z-10">
         <Nav onOpenCmd={() => setCmdOpen(true)} />

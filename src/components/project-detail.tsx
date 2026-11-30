@@ -65,7 +65,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
       <Spotlight />
       <Nav />
       <main className="relative z-10 px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
