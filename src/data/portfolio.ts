@@ -32,7 +32,7 @@ export interface Project {
   tags: string[];
   featured: boolean;
   size: "large" | "small";
-  diagram: "drone" | "combat" | "motor" | "zaikuu" | "rover" | "joystick" | "scraper" | "openwrt";
+  diagram: "drone" | "combat" | "motor" | "zaikuu" | "rover" | "joystick" | "scraper" | "openwrt" | "f22";
   image: string;
   github?: string;
   live?: string;
@@ -274,6 +274,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "f22",
+    title: "Depron F-22 RC Aircraft",
+    short: "Scratch-built F-22 style RC aircraft made from depron sheet, flown with a transmitter-receiver setup.",
+    category: "robotics",
+    categoryLabel: "Robotics & Drones",
+    tags: ["Depron", "RC Aircraft", "Transmitter/Receiver", "Aerodynamics"],
+    featured: false,
+    size: "small",
+    diagram: "f22",
+    image: "/images/projects/f22/f22-1.jpg",
+    github: "https://github.com/scientistPargain",
+    overview:
+      "A scratch-built F-22 style RC aircraft made from depron sheet, designed for lightweight flight and controlled through a transmitter-receiver link.",
+    media: [
+      { type: "image", src: "/images/projects/f22/f22-1.jpg", alt: "Depron F-22 build", caption: "F-22 build (placeholder — replace with your photo)." },
+      { type: "image", src: "/images/projects/f22/f22-2.jpg", alt: "Depron F-22 flight", caption: "Flight/setup photo (placeholder — replace with your photo)." },
+      { type: "embed", src: "https://drive.google.com/file/d/DRIVE_FILE_ID/preview", alt: "F-22 flight video", caption: "Replace DRIVE_FILE_ID with your Google Drive flight video file ID (Share → Anyone with link → /preview URL)." },
+    ],
+    architecture: [
+      "Pilot inputs on transmitter are sent over the radio link to the onboard receiver",
+      "Receiver decodes throttle and control-surface signals for the flight system",
+      "ESC regulates motor/propulsion power while servos actuate control surfaces",
+      "Lightweight depron F-22 airframe integrates propulsion, control, and balance for stable flight",
+    ],
+    stack: ["Depron Sheet", "RC Transmitter/Receiver", "ESC/Motor", "Control Surfaces"],
+    challenges: [
+      "Balanced lightweight depron construction with enough structural strength for flight.",
+      "Tuned control response and balance for stable RC flight.",
+    ],
+    specs: [
+      { label: "Airframe", value: "Depron sheet" },
+      { label: "Control", value: "TX/RX" },
+      { label: "Type", value: "RC fixed-wing" },
+    ],
+  },
+  {
     id: "ac-motor",
     title: "Smart 2 HP AC Motor Controller & Telemetry",
     short: "ESP32 industrial IoT control with SSR switching, current/RPM sensing, and web dashboard.",
@@ -444,7 +480,7 @@ export const stackTiers: StackTier[] = [
     id: "hardware",
     label: "01 // Hardware & Infrastructure",
     items: ["Custom PCB Design", "MOSFET Power Stages", "Drone & Combat Robotics Systems", "OpenWrt", "Linux/WSL", "WireGuard", "Tailscale"],
-    relatedProjectIds: ["drone", "combat-bot", "ac-motor", "rover", "openwrt-home-lab"],
+    relatedProjectIds: ["drone", "combat-bot", "f22", "ac-motor", "rover", "openwrt-home-lab"],
   },
 ];
 
@@ -472,7 +508,7 @@ export const terminalCommands: Record<string, string> = {
   whoami:
     "Deepanshu Pargain — Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science student. I build across silicon, firmware, and cloud.",
   projects:
-    "8 projects loaded: Zaikuu, FPV Drone, Combat Bot, ESP32 PC Controller, AC Motor Controller, MOSFET Rover, Institutional Face Search Engine, OpenWrt Home Lab.",
+    "9 projects loaded: Zaikuu, FPV Drone, Combat Bot, ESP32 PC Controller, Depron F-22, AC Motor Controller, MOSFET Rover, Institutional Face Search Engine, OpenWrt Home Lab.",
   hardware:
     "STM32F411 • ESP32 • RP2040 • Vicharak Shrike Lite • Custom PCB • MOSFET H-Bridge • SSR-90 DA • SCT-013-030 • Drone/Combat robotics systems.",
   stack:

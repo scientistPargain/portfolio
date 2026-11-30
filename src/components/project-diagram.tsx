@@ -102,6 +102,17 @@ export function ProjectDiagram({ type }: { type: Project["diagram"] }) {
         <B x={362} y={40} w={38} h={34} t="DNS" /><B x={362} y={104} w={38} h={34} t="Mesh" />
       </Frame>
     ),
+    f22: (
+      <Frame>
+        <B x={15} y={70} w={72} h={40} t="TX Pilot" /><L x1={87} y1={90} x2={112} y2={90} />
+        <B x={114} y={70} w={62} h={40} t="RX" /><L x1={176} y1={90} x2={202} y2={90} />
+        <B x={204} y={55} w={78} h={70} t="ESC/Power" a /><L x1={282} y1={78} x2={308} y2={58} /><L x1={282} y1={102} x2={308} y2={122} />
+        <B x={310} y={40} w={90} h={34} t="Motor/Prop" /><B x={310} y={104} w={90} h={34} t="Servos" />
+        <L x1={355} y1={74} x2={355} y2={104} />
+        <B x={310} y={144} w={90} h={28} t="Depron Airframe" />
+        <L x1={355} y1={138} x2={355} y2={144} />
+      </Frame>
+    ),
   };
   return <div className="h-36 w-full sm:h-40">{diagrams[type]}</div>;
 }
