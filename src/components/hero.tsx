@@ -18,7 +18,7 @@ export function Hero({ onOpenCmd }: { onOpenCmd: () => void }) {
   return (
     <section className="relative px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:pt-40 lg:pb-28">
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div>
+        <div className="min-w-0">
           <motion.div {...fade(0)} className="mb-8 inline-flex items-center gap-2 rounded-full border border-[rgba(16,185,129,0.25)] bg-[rgba(16,185,129,0.06)] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[var(--emerald)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)] shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
             {profile.status}
@@ -54,7 +54,7 @@ export function Hero({ onOpenCmd }: { onOpenCmd: () => void }) {
             <span>DATA SCIENCE</span>
           </motion.div>
         </div>
-        <motion.div {...(reduce ? {} : { initial: { opacity: 0, x: 24 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } })} className="relative">
+        <motion.div {...(reduce ? {} : { initial: { opacity: 0, x: 24 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } })} className="relative min-w-0">
           <div className="absolute inset-0 -z-10 rounded-3xl bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_60%)]" />
           <Terminal />
         </motion.div>
