@@ -107,7 +107,7 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     diagram: "zaikuu",
-    image: "https://picsum.photos/seed/zaikuu-cover/1200/800",
+    image: "/images/projects/zaikuu/feature_graphic.png",
     github: "https://github.com/lab685/zaikuu",
     live: "https://zaikuu-landing.vercel.app/",
     status: "Live on Google Play",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     ],
     media: [
       { type: "image", src: "/images/projects/zaikuu/zaikuu_1.png", alt: "Zaikuu mobile ordering experience", caption: "Zaikuu mobile ordering experience." },
-      { type: "image", src: "https://picsum.photos/seed/zaikuu-2/1200/800", alt: "Zaikuu landing page", caption: "Landing page for students, vendors, and campus onboarding." },
+      { type: "image", src: "/images/projects/zaikuu/zaikuu_2.png", alt: "Zaikuu landing page", caption: "Landing page for students, vendors, and campus onboarding." },
     ],
     overview:
       "Zaikuu connects students with local vendors for fresh, affordable meals—turning a fragmented WhatsApp ordering routine into a seamless, real-time digital ordering experience across web and Android.",
