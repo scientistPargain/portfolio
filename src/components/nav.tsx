@@ -15,7 +15,7 @@ export function Nav({ onOpenCmd }: { onOpenCmd?: () => void }) {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
       className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 sm:px-6"
     >
-      <nav className="glass hairline mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
+      <nav className="glass hairline mx-auto flex max-w-[1440px] items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
         <a href="/" className="font-mono text-sm tracking-[0.2em] text-[var(--cyan)]">
           {profile.monogram}
         </a>
@@ -40,7 +40,7 @@ export function Nav({ onOpenCmd }: { onOpenCmd?: () => void }) {
         </button>
       </nav>
       {open && (
-        <div className="glass hairline mx-auto mt-2 max-w-6xl rounded-2xl p-4 md:hidden">
+        <div className="glass hairline mx-auto mt-2 max-w-[1440px] rounded-2xl p-4 md:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-sm text-[var(--muted)] hover:text-[var(--text)]">

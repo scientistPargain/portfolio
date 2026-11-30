@@ -37,7 +37,6 @@ function Card({
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: reduce ? 0 : index * 0.05, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-      className={cn(project.size === "large" ? "lg:col-span-2" : "")}
     >
       <Link
         ref={ref}
@@ -70,10 +69,10 @@ function Card({
           ))}
           <div className="ml-auto flex gap-2">
             {project.github && (
-              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.github, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2 py-1 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">GitHub</button>
+              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.github, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">GitHub</button>
             )}
             {project.live && (
-              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.live, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2 py-1 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">Live</button>
+              <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.live, "_blank", "noopener,noreferrer"); }} className="rounded-md border border-[var(--border)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">Live</button>
             )}
           </div>
         </div>
@@ -104,7 +103,7 @@ export function ProjectsSection({
   const reduce = useReducedMotion();
   return (
     <section id="work" className="px-4 py-20 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1440px]">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={reduce ? undefined : { opacity: 1, y: 0 }}

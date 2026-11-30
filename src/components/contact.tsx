@@ -43,8 +43,8 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
 
   return (
     <section id="contact" className="px-4 py-20 sm:px-6 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1fr]">
-        <motion.div {...fade(0)}>
+      <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1fr_1fr]">
+        <motion.div {...fade(0)} className="min-w-0">
           <p className="section-label mb-3">05 // Uplink</p>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Let&apos;s build something precise.</h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -54,7 +54,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
             <div className="hairline flex items-center justify-between rounded-xl bg-[var(--surface)] p-4">
               <div>
                 <div className="font-mono text-[10px] tracking-[0.16em] text-[var(--steel)]">EMAIL</div>
-                <div className="mt-1 text-sm text-[var(--text)]">{profile.email}</div>
+                <div className="mt-1 break-all text-sm text-[var(--text)]">{profile.email}</div>
               </div>
               <button onClick={onCopy} className="hairline inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--cyan)]">
                 <Copy size={14} /> Copy
@@ -73,7 +73,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
             </div>
           </div>
         </motion.div>
-        <motion.form {...fade(0.1)} onSubmit={onSubmit} className="hairline rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
+        <motion.form {...fade(0.1)} onSubmit={onSubmit} className="hairline min-w-0 rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
           <div className="grid gap-4">
             <label className="grid gap-2">
               <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--steel)]">NAME</span>
@@ -93,7 +93,7 @@ export function ContactSection({ onToast }: { onToast: (msg: string) => void }) 
           </div>
         </motion.form>
       </div>
-      <footer className="mx-auto mt-16 flex max-w-6xl flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-[11px] text-[var(--steel)] sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto mt-16 flex max-w-[1440px] flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-[11px] text-[var(--steel)] sm:flex-row sm:items-center sm:justify-between">
         <span>{profile.monogram} — {profile.name}</span>
         <span>Built with precision. © {new Date().getFullYear()}</span>
       </footer>

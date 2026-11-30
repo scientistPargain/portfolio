@@ -32,7 +32,7 @@ export interface Project {
   tags: string[];
   featured: boolean;
   size: "large" | "small";
-  diagram: "drone" | "combat" | "motor" | "zaikuu" | "rover" | "joystick" | "scraper" | "openwrt";
+  diagram: "drone" | "combat" | "motor" | "zaikuu" | "rover" | "joystick" | "scraper" | "openwrt" | "f22";
   image: string;
   github?: string;
   live?: string;
@@ -44,6 +44,7 @@ export interface Project {
   featureGroups?: ProjectFeature[];
   media?: ProjectMedia[];
   links?: ProjectLink[];
+  hidden?: boolean;
   overview: string;
   architecture: string[];
   stack: string[];
@@ -70,7 +71,7 @@ export const profile = {
   monogram: "DP // 01",
   name: "Deepanshu Pargain",
   role: "Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science Student",
-  headline: "Engineering across bare-metal silicon and cloud-scale software.",
+  headline: "Engineering across robotics, embedded systems, and cloud-scale software.",
   subtext:
     "I build full-stack systems, custom flight controllers and robots, and data-driven tools—shipping work that spans firmware, hardware, and production web platforms.",
   location: "Haldwani, Uttarakhand, India",
@@ -96,7 +97,7 @@ export const projectFilters = [
   { id: "embedded", label: "Embedded & Systems" },
 ] as const;
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     id: "zaikuu-app",
     title: "Zaikuu",
@@ -167,10 +168,10 @@ export const projects: Project[] = [
     overview:
       "A custom FPV/autonomous drone platform built around compiled-from-source flight control firmware, tuned control loops, and hardware-software flight diagnostics.",
     media: [
-      { type: "image", src: "/images/projects/drone/drone-1.jpg", alt: "FPV drone build", caption: "Drone build and test setup (placeholder — replace with your photo)." },
-      { type: "image", src: "/images/projects/drone/drone-2.jpg", alt: "Drone electronics", caption: "Flight controller and electronics layout (placeholder)." },
-      { type: "image", src: "/images/projects/drone/drone-3.jpg", alt: "Drone flight test", caption: "Flight test / tuning session (placeholder)." },
-      { type: "embed", src: "https://drive.google.com/file/d/DRIVE_FILE_ID/preview", alt: "Drone flight video", caption: "Replace DRIVE_FILE_ID with your Google Drive file ID (Share → Anyone with link → embed /preview URL)." },
+      { type: "image", src: "/images/projects/drone/drone-1.jpg", alt: "FPV drone build", caption: "Drone build and test setup " },
+      { type: "image", src: "/images/projects/drone/drone-2.jpg", alt: "Drone electronics", caption: "Flight controller and electronics layout" },
+      { type: "image", src: "/images/projects/drone/drone-3.jpg", alt: "Drone flight test", caption: "Flight test / tuning session" },
+      { type: "embed", src: "https://drive.google.com/file/d/1UyniwISaNfcAmzXQQ1lkwBnhxTVWq8-q/preview", alt: "Drone flight video", caption: "Drone's first successful flight" },
     ],
     architecture: [
       "Pilot/RC input → receiver → STM32F411 flight controller",
@@ -199,7 +200,7 @@ export const projects: Project[] = [
     featured: true,
     size: "large",
     diagram: "combat",
-    image: "/images/projects/combat-bot/bot-1.jpg",
+    image: "/images/projects/combat-bot/battle_bot.jpeg",
     github: "https://github.com/scientistPargain",
     overview:
       "A combat robot engineered for high-torque drive, reliable weapon actuation, and electronics packaging that survives impacts. The bot features a top-mounted blade with a 3D model designed in-house, controlled by a Vicharak Shrike Lite microcontroller.",
@@ -207,9 +208,9 @@ export const projects: Project[] = [
       { label: "Cirkit Designer Schematic", url: "https://app.cirkitdesigner.com/project/10858022-286f-4d64-808b-f5f440a3ebc0" },
     ],
     media: [
-      { type: "image", src: "/images/projects/combat-bot/bot-sketch.jpg", alt: "Battle bot sketch", caption: "Initial design sketch (replace with your sketch)." },
-      { type: "image", src: "/images/projects/combat-bot/bot-1.jpg", alt: "Battle bot CAD/render", caption: "CAD / 3D model render designed in Fusion 360 (placeholder)." },
-      { type: "image", src: "/images/projects/combat-bot/bot-2.jpg", alt: "Battle bot build", caption: "Bot build/photo (placeholder — replace with real photo/video still)." },
+      { type: "image", src: "/images/projects/combat-bot/battle_bot.jpeg", alt: "Battle bot", caption: "Initial design sketch (replace with your sketch)." },
+      { type: "video", src: "/images/projects/combat-bot/battle_bot_lattu_6.mp4", alt: "Battle bot video", caption: "CAD / 3D model render designed in Fusion 360 " },
+      { type: "video", src: "/images/projects/combat-bot/bot-test.mp4", alt: "Battle bot test video", caption: "Bot build/photo" },
       { type: "embed", src: "https://app.cirkitdesigner.com/project/10858022-286f-4d64-808b-f5f440a3ebc0", alt: "Cirkit Designer schematic", caption: "Circuit schematic on Cirkit Designer. If the embed is blocked by the site, use the link above to open it directly." },
     ],
     architecture: [
@@ -239,7 +240,7 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "joystick",
-    image: "https://picsum.photos/seed/joystick-mouse/1200/800",
+    image: "/images/projects/joystick-mouse/joystick_mouse.jpg",
     github: "https://github.com/scientistPargain/joystick_mouse",
     status: "In Progress / Polishing",
     role: "Hardware & Embedded Firmware Engineer (End-to-End Hardware + Software)",
@@ -274,6 +275,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "f22",
+    title: "Depron F-22 RC Aircraft",
+    short: "Scratch-built F-22 style RC aircraft made from depron sheet, flown with a transmitter-receiver setup.",
+    category: "robotics",
+    categoryLabel: "Robotics & Drones",
+    tags: ["Depron", "RC Aircraft", "Transmitter/Receiver", "Aerodynamics"],
+    featured: false,
+    size: "small",
+    diagram: "f22",
+    image: "/images/projects/f22/f22-1.jpg",
+    github: "https://github.com/scientistPargain",
+    overview:
+      "A scratch-built F-22 style RC aircraft made from depron sheet, designed for lightweight flight and controlled through a transmitter-receiver link.",
+    media: [
+      { type: "image", src: "/images/projects/f22/f22-1.jpg", alt: "Depron F-22 build", caption: "F-22 build" },
+      { type: "image", src: "/images/projects/f22/f22-2.jpg", alt: "Depron F-22 flight", caption: "Flight/setup photo " },
+      { type: "embed", src: "https://drive.google.com/file/d/1QgQ53kcQoCTxCX3GTbbg-3kdOiDfWNiK/preview", alt: "F-22 flight video", caption: "F-22 flight video." },
+    ],
+    architecture: [
+      "Pilot inputs on transmitter are sent over the radio link to the onboard receiver",
+      "Receiver decodes throttle and control-surface signals for the flight system",
+      "ESC regulates motor/propulsion power while servos actuate control surfaces",
+      "Lightweight depron F-22 airframe integrates propulsion, control, and balance for stable flight",
+    ],
+    stack: ["Depron Sheet", "RC Transmitter/Receiver", "ESC/Motor", "Control Surfaces"],
+    challenges: [
+      "Balanced lightweight depron construction with enough structural strength for flight.",
+      "Tuned control response and balance for stable RC flight.",
+    ],
+    specs: [
+      { label: "Airframe", value: "Depron sheet" },
+      { label: "Control", value: "TX/RX" },
+      { label: "Type", value: "RC fixed-wing" },
+    ],
+  },
+  {
     id: "ac-motor",
     title: "Smart 2 HP AC Motor Controller & Telemetry",
     short: "ESP32 industrial IoT control with SSR switching, current/RPM sensing, and web dashboard.",
@@ -283,14 +320,14 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "motor",
-    image: "/images/projects/ac-motor/ac-1.jpg",
+    image: "/images/projects/ac-motor/iot_box_inner.jpg",
     github: "https://github.com/scientistPargain",
     overview:
       "An industrial-grade IoT motor control unit for a 2 HP AC motor with local readout and live web telemetry.",
     media: [
-      { type: "image", src: "/images/projects/ac-motor/ac-1.jpg", alt: "AC motor controller", caption: "Controller hardware (placeholder — replace with your photo)." },
-      { type: "image", src: "/images/projects/ac-motor/ac-2.jpg", alt: "AC motor telemetry setup", caption: "Telemetry/sensing setup (placeholder)." },
-      { type: "image", src: "/images/projects/ac-motor/ac-3.jpg", alt: "AC motor dashboard", caption: "Dashboard/local readout (placeholder)." },
+      { type: "image", src: "/images/projects/ac-motor/iot_box_outer.jpg", alt: "AC motor controller", caption: "Controller hardware " },
+      { type: "image", src: "/images/projects/ac-motor/iot_box_inner.jpg", alt: "AC motor telemetry setup", caption: "Telemetry/sensing setup " },
+      { type: "image", src: "/images/projects/ac-motor/image.png ", alt: "AC motor dashboard", caption: "Schematic Diagram" },
     ],
     architecture: [
       "ESP32 DevKit V1 orchestrates control, sensing, and UI",
@@ -321,12 +358,13 @@ export const projects: Project[] = [
     diagram: "rover",
     image: "/images/projects/rover/rover-1.jpg",
     github: "https://github.com/scientistPargain",
+    hidden: true,
     overview:
       "A custom rover platform replacing inefficient L298N BJT drivers with low-RDS(on) MOSFETs, controlled by an RP2040 with sensing and actuation.",
     media: [
-      { type: "image", src: "/images/projects/rover/rover-1.jpg", alt: "RP2040 rover", caption: "Rover build (placeholder — replace with your photo)." },
-      { type: "image", src: "/images/projects/rover/rover-2.jpg", alt: "MOSFET H-bridge PCB", caption: "Custom MOSFET H-bridge PCB (placeholder)." },
-      { type: "image", src: "/images/projects/rover/rover-3.jpg", alt: "Rover testing", caption: "Navigation/obstacle testing (placeholder)." },
+      { type: "image", src: "/images/projects/rover/rover-1.jpg", alt: "RP2040 rover", caption: "Rover build " },
+      { type: "image", src: "/images/projects/rover/rover-2.jpg", alt: "MOSFET H-bridge PCB", caption: "Custom MOSFET H-bridge PCB " },
+      { type: "image", src: "/images/projects/rover/rover-3.jpg", alt: "Rover testing", caption: "Navigation/obstacle testing " },
     ],
     architecture: [
       "RP2040 handles control logic and sensor inputs",
@@ -355,8 +393,8 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "scraper",
-    image: "https://picsum.photos/seed/scrapper-v1/1200/800",
-    github: "https://github.com/scientistPargain/scrapper_v1",
+    image: "/images/projects/scrapper-v1/image.pn",
+    github: "https://github.com/scientistPargain/scientistPargain",
     role: "Creator & Backend/Data Engineer",
     originStory: [
       "While serving as Vice Chairperson, I constantly needed to coordinate with students across different batches and departments—which meant repeatedly tracking down contact details and verifying student records scattered across unindexed, legacy college web pages.",
@@ -398,7 +436,7 @@ export const projects: Project[] = [
     featured: false,
     size: "small",
     diagram: "openwrt",
-    image: "https://picsum.photos/seed/openwrt-lab/1200/800",
+    image: "/images/projects/openwrt/openwrt.jpg",
     github: "https://github.com/scientistPargain",
     overview:
       "A custom home-lab networking stack built on OpenWrt for secure, filtered connectivity, with DNS-level ad blocking and mesh remote access.",
@@ -420,6 +458,8 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects = allProjects.filter((p) => !p.hidden);
 
 export const stackTiers: StackTier[] = [
   {
@@ -444,7 +484,7 @@ export const stackTiers: StackTier[] = [
     id: "hardware",
     label: "01 // Hardware & Infrastructure",
     items: ["Custom PCB Design", "MOSFET Power Stages", "Drone & Combat Robotics Systems", "OpenWrt", "Linux/WSL", "WireGuard", "Tailscale"],
-    relatedProjectIds: ["drone", "combat-bot", "ac-motor", "rover", "openwrt-home-lab"],
+    relatedProjectIds: ["drone", "combat-bot", "f22", "ac-motor", "openwrt-home-lab"],
   },
 ];
 
@@ -472,7 +512,7 @@ export const terminalCommands: Record<string, string> = {
   whoami:
     "Deepanshu Pargain — Full-Stack Software Engineer, Embedded Systems & Robotics Builder, Data Science student. I build across silicon, firmware, and cloud.",
   projects:
-    "8 projects loaded: Zaikuu, FPV Drone, Combat Bot, ESP32 PC Controller, AC Motor Controller, MOSFET Rover, Institutional Face Search Engine, OpenWrt Home Lab.",
+    "8 projects loaded: Zaikuu, FPV Drone, Combat Bot, ESP32 PC Controller, Depron F-22, AC Motor Controller, Institutional Face Search Engine, OpenWrt Home Lab.",
   hardware:
     "STM32F411 • ESP32 • RP2040 • Vicharak Shrike Lite • Custom PCB • MOSFET H-Bridge • SSR-90 DA • SCT-013-030 • Drone/Combat robotics systems.",
   stack:
